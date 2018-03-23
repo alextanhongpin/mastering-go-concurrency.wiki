@@ -1,3 +1,5 @@
+## With Context
+
 ```go
 // main.go
 
@@ -19,6 +21,32 @@ someFunc := func (ctx context.Context, in chan<- interface{}) <-chan interface{}
         // When the cancel signal is received, the goroutine will be terminated,
         // preventing any goroutine leaks
         case <-ctx.Done():
+          return
+        case out <- i:
+      }
+    }
+  }()
+  return out
+}
+```
+
+## With Done
+
+```go
+// main.go
+
+done := make(chan interface{})
+defer close(done)
+
+someFunc := func (done, in chan<- interface{}) <-chan interface{} {
+  out := make(chan interface{})
+  go func() {
+    defer close(out)
+    for i := range in {
+      select {
+        // When the cancel signal is received, the goroutine will be terminated,
+        // preventing any goroutine leaks
+        case <-done:
           return
         case out <- i:
       }
