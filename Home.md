@@ -1,1 +1,21 @@
-Welcome to the mastering-go-concurrency wiki!
+List of concurrency patterns and best practices:
+
+- take
+- generator
+- shard/split
+- worker
+- backoff
+- backpressure
+- rate-limit
+- throttle
+- to-type
+- repeat
+- error
+- or
+- or-done
+- future
+- fan-in
+- fan-out
+- cancellation
+- deadline
+- retry
